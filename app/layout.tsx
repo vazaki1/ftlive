@@ -1,0 +1,37 @@
+import type { Metadata, Viewport } from "next";
+import Link from "next/link";
+import "./globals.css";
+import { InstallPrompt, OfflineBanner, RegisterSW } from "@/components/Pwa";
+import { SITE, SITE_URL, t } from "@/lib/strings";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  title: { default: `${SITE}: ${t.tagline}`, template: `%s | ${SITE}` },
+  description: "Watch and follow local league football.",
+  appleWebApp: { capable: true, title: SITE, statusBarStyle: "black-translucent" },
+  icons: { icon: "/icons/192.png", apple: "/icons/apple.png" },
+  other: { "apple-mobile-web-app-capable": "yes" },
+};
+export const viewport: Viewport = { themeColor: "#0a0f0c", viewportFit: "cover", width: "device-width", initialScale: 1 };
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <body className="min-h-dvh pb-[env(safe-area-inset-bottom)]">
+        <OfflineBanner />
+        <header className="border-b border-line pt-[env(safe-area-inset-top)]">
+          <div className="mx-auto flex max-w-3xl items-center justify-between px-4">
+            <Link href="/" className="flex min-h-14 items-center text-2xl font-black italic tracking-tight">
+              FT<span className="text-accent">Live</span>
+            </Link>
+            <span className="text-sm text-muted">{t.tagline}</span>
+          </div>
+        </header>
+        <main className="mx-auto max-w-3xl px-4 py-4">{children}</main>
+        <footer className="mx-auto max-w-3xl px-4 py-6 text-sm text-muted">{t.demo}</footer>
+        <InstallPrompt />
+        <RegisterSW />
+      </body>
+    </html>
+  );
+}

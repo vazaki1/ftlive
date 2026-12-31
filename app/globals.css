@@ -1,0 +1,5 @@
+@import "tailwindcss";
+@theme { --color-pitch: #0a0f0c; --color-card: #131b16; --color-line: #26332b; --color-accent: #b7f34a; --color-muted: #a3b3a8; }
+html { color-scheme: dark; }
+body { background: var(--color-pitch); color: #f3f7f4; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
