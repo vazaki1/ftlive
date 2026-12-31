@@ -55,9 +55,9 @@ export function InstallPrompt() {
       <div className="mx-auto flex max-w-3xl items-center gap-3">
         <p className="flex-1 text-sm">{ios ? t.iosHint : t.install}</p>
         {event && (
-          <button type="button" onClick={() => { void event.prompt().then(close); }} className="min-h-11 rounded-lg bg-accent px-4 font-bold text-black">Install</button>
+          <button type="button" onClick={() => { void event.prompt().then(close); }} className="min-h-[44px] rounded-lg bg-accent px-4 font-bold text-black">Install</button>
         )}
-        <button type="button" onClick={close} className="min-h-11 px-3 text-sm text-muted">{t.dismiss}</button>
+        <button type="button" onClick={close} className="min-h-[44px] px-3 text-sm text-muted">{t.dismiss}</button>
       </div>
     </div>
   );

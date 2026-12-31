@@ -42,7 +42,7 @@ export default async function Scores({ params }: Props) {
       <nav aria-label="Sports" className="mb-4 flex gap-2">
         {(Object.keys(SPORTS) as Sport[]).map((s) => (
           <Link key={s} href={`/scores/${s}`} aria-current={s === sport ? "page" : undefined}
-            className="flex min-h-11 items-center rounded-full border border-line px-4 text-sm font-semibold aria-[current=page]:bg-accent aria-[current=page]:text-black">
+            className="flex min-h-[44px] items-center rounded-full border border-line px-4 text-sm font-semibold aria-[current=page]:bg-accent aria-[current=page]:text-black">
             {SPORTS[s].name}
           </Link>
         ))}

@@ -19,7 +19,7 @@ export function FixtureCard({ f }: { f: Fixture }) {
       </div>
       {[f.home, f.away].map((team, i) => (
         <div key={team.name} className="mt-2 flex items-center gap-3">
-          <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-full bg-line text-[10px] font-bold">{team.shortName}</span>
+          <span aria-hidden className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-line text-[10px] font-bold">{team.shortName}</span>
           <span className="flex-1 truncate font-semibold">{team.name}</span>
           {f.score && f.status !== "scheduled" && <span className="text-lg font-bold tabular-nums">{f.score[i]}</span>}
         </div>
@@ -34,7 +34,7 @@ export function Section({ title, items, empty }: { title: string; items: Fixture
     <section className="mt-6 first:mt-0">
       <h2 className="mb-3 text-lg font-bold">{title}</h2>
       {items.length ? (
-        <div className="grid gap-3 sm:grid-cols-2">{items.map((f) => <FixtureCard key={f.id} f={f} />)}</div>
+        <div className="grid gap-3 sm:grid-cols-2 2xl:grid-cols-3">{items.map((f) => <FixtureCard key={f.id} f={f} />)}</div>
       ) : (
         <p className="rounded-xl border border-line p-4 text-muted">{empty}</p>
       )}
@@ -46,7 +46,7 @@ export function LeagueNav({ leagues }: { leagues: League[] }) {
   return (
     <nav aria-label={t.leagues} className="-mx-4 mb-4 flex gap-2 overflow-x-auto px-4 py-1">
       {leagues.map((l) => (
-        <Link key={l.id} href={`/league/${l.id}`} className="flex min-h-11 shrink-0 items-center rounded-full border border-line px-4 text-sm hover:border-accent">
+        <Link key={l.id} href={`/league/${l.id}`} className="flex min-h-[44px] shrink-0 items-center rounded-full border border-line px-4 text-sm hover:border-accent">
           {l.name}
         </Link>
       ))}

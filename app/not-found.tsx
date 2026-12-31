@@ -3,7 +3,7 @@ export default function NotFound() {
   return (
     <div className="py-16 text-center">
       <h1 className="text-2xl font-black">Match not found</h1>
-      <Link href="/" className="mt-4 inline-flex min-h-11 items-center underline">Back to matches</Link>
+      <Link href="/" className="mt-4 inline-flex min-h-[44px] items-center underline">Back to matches</Link>
     </div>
   );
 }
