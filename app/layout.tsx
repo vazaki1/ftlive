@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import "./globals.css";
+import { hasReal } from "@/lib/catalogue/real";
 import { TvRemote } from "@/components/Tv";
 import { TabBar } from "@/components/TabBar";
 import { InstallPrompt, OfflineBanner, RegisterSW } from "@/components/Pwa";
@@ -33,7 +34,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </div>
         </header>
         <main className="mx-auto max-w-3xl 2xl:max-w-6xl px-4 py-4">{children}</main>
-        <footer className="mx-auto max-w-3xl 2xl:max-w-6xl px-4 py-6 text-sm text-muted">{t.demoNote}</footer>
+        {!hasReal && <footer className="mx-auto max-w-3xl 2xl:max-w-6xl px-4 py-6 text-sm text-muted">{t.demoNote}</footer>}
         <InstallPrompt />
         <RegisterSW />
         <TvRemote />

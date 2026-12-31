@@ -1,11 +1,15 @@
 import { guard } from "../embed";
 import { slugify } from "../slug";
 import type { Channel, Fixture, League, Team } from "../types";
-import { channels, leagues, mockFixtures } from "./mock";
+import { channels as demoChannels, leagues as demoLeagues, mockFixtures } from "./mock";
+import { hasReal, realFixtures, realLeagues } from "./real";
+
+const leagues = hasReal ? realLeagues : demoLeagues;
+const channels = hasReal ? [] : demoChannels;
 
 /** The only place the app gets data from. Swap the mock for a real source here. */
 const load = async (): Promise<Fixture[]> =>
-  mockFixtures()
+  (hasReal ? realFixtures() : mockFixtures())
     .map((f) => ({ ...f, sources: f.sources.map((s) => guard(s, f.league.rightsConfirmed)) }))
     .sort((a, b) => a.kickoff - b.kickoff);
 
