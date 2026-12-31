@@ -10,6 +10,9 @@ export interface Board { games: Game[]; updated: number | null; problem?: string
 interface Saved extends Board { date: string; tried: number }
 interface KV { get(key: string, type: "json"): Promise<unknown>; put(key: string, value: string, o?: { expirationTtl: number }): Promise<void> }
 
+// Each sport has its own secret, so each can use its own key.
+const KEYS: Record<Sport, string> = { football: "API_FOOTBALL_KEY", nba: "API_NBA_KEY", nfl: "API_NFL_KEY" };
+
 const memory = new Map<string, Saved>();
 
 async function kv(): Promise<KV | undefined> {
@@ -18,8 +21,8 @@ async function kv(): Promise<KV | undefined> {
 }
 
 export async function scores(sport: Sport): Promise<Board> {
-  const key = process.env.API_SPORTS_KEY;
-  if (!key) return { games: [], updated: null, problem: "Scores are not set up yet." };
+  const key = process.env[KEYS[sport]];
+  if (!key) return { games: [], updated: null, problem: `${SPORTS[sport].name} scores are not set up yet.` };
 
   const now = Math.floor(Date.now() / 1000);
   const date = new Intl.DateTimeFormat("en-CA", { timeZone: sport === "nba" ? "UTC" : TIME_ZONE }).format(now * 1000);

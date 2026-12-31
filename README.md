@@ -29,7 +29,9 @@ Other video hosts are blocked. To add one, update `lib/embed.ts` and `next.confi
 
 ## Live scores (football, NBA, NFL)
 Get a key at https://dashboard.api-football.com. In Cloudflare open the project, then
-Settings > Variables and Secrets, and add the secret `API_SPORTS_KEY`. Never commit it.
+Settings > Variables and Secrets, and add the secrets
+`API_FOOTBALL_KEY`, `API_NBA_KEY` and `API_NFL_KEY`. A sport without its key shows
+"not set up yet". Never commit a key.
 
 Scores refresh every 15 minutes to stay within the free plan's 100 requests a day per sport.
 On a paid plan, add the variable `SCORES_REFRESH_SECONDS` (for example 60).
