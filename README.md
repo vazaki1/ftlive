@@ -7,10 +7,15 @@ Installable web app for local football leagues.
     npm run dev          # http://localhost:3000
     npm run build && npm start   # needed to test install and offline
 
-## Put it online (Vercel)
-1. Upload this folder to a GitHub repository.
-2. In Vercel, choose "Add New Project" and import it.
-3. Set NEXT_PUBLIC_SITE_URL to your site's address, then redeploy.
+## Put it online (Cloudflare)
+1. In the Cloudflare dashboard open Workers & Pages, create an application and import this repository.
+2. Project name: `ftlive`
+3. Build command: `npm run cf:build`
+4. Deploy command: `npx opennextjs-cloudflare deploy`
+5. Add the build variable NEXT_PUBLIC_SITE_URL with your site's address, then redeploy.
+
+Test on Cloudflare's runtime locally with `npm run preview`.
+Pages are rendered on each request; no page cache is set up yet.
 
 ## Add a league and its matches
 Edit `lib/catalogue/mock.ts`. Teams, fixtures and scores there are made up.
