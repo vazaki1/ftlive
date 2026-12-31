@@ -51,7 +51,7 @@ export function InstallPrompt() {
     try { localStorage.setItem(KEY, "1"); } catch {}
   };
   return (
-    <div className="sticky bottom-0 border-t border-line bg-card p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
+    <div className="sticky bottom-[calc(4rem+env(safe-area-inset-bottom))] z-30 border-t border-line bg-card p-3">
       <div className="mx-auto flex max-w-3xl items-center gap-3">
         <p className="flex-1 text-sm">{ios ? t.iosHint : t.install}</p>
         {event && (

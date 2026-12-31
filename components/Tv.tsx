@@ -14,7 +14,7 @@ export function TvRemote() {
       if (!dir) return;
       // In big screen mode only the controls on top of the video can be chosen.
       const root: ParentNode = document.querySelector("[data-big='true']") ?? document;
-      const items = Array.from(root.querySelectorAll<HTMLElement>("a[href], button")).filter((el) => el.offsetParent !== null || el.getClientRects().length > 0);
+      const items = Array.from(root.querySelectorAll<HTMLElement>("a[href], button, select, input, video")).filter((el) => el.offsetParent !== null || el.getClientRects().length > 0);
       const now = document.activeElement as HTMLElement | null;
       let next: HTMLElement | undefined;
       if (!now || !items.includes(now)) next = items[0];

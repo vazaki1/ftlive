@@ -1,5 +1,5 @@
 // Change the version to clear old caches after a release.
-const CACHE = "ftlive-v1";
+const CACHE = "ftlive-v2";
 const SHELL = ["/offline", "/manifest.webmanifest", "/icons/192.png", "/icons/512.png"];
 
 self.addEventListener("install", (e) => {
@@ -34,8 +34,8 @@ async function save(request, response) {
 self.addEventListener("fetch", (e) => {
   const req = e.request;
   const url = new URL(req.url);
-  // Never touch video: other sites, iframes and the test stream all go straight to the network.
-  if (req.method !== "GET" || url.origin !== location.origin || req.destination === "iframe" || url.pathname.startsWith("/test-stream")) return;
+  // Never store video: other sites, iframes and the test stream all go straight to the network.
+  if (req.method !== "GET" || url.origin !== location.origin || req.destination === "iframe" || url.pathname.startsWith("/test-hls")) return;
 
   if (req.mode === "navigate") {
     e.respondWith(

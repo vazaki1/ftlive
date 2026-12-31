@@ -15,6 +15,7 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "hls.js": "^1.7.5",
     "next": "^15.5.31",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"

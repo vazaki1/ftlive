@@ -1,17 +1,18 @@
-import type { League, Source } from "./types";
+import hosts from "./hosts.json";
+import type { Source } from "./types";
 
-const ALLOWED = new Set(["www.youtube-nocookie.com", "www.youtube.com"]);
-export const TEST_STREAM = "/test-stream.html";
+export const TEST_STREAM = "/test-hls/";
 
-/** A source is playable only if it is the built-in test card, or an approved host for a league with rights. */
-export function guard(source: Source, league: League): Source {
-  const url = source.embed;
-  if (source.state !== "up") return { ...source, embed: null };
-  if (url && (url === TEST_STREAM || url.startsWith(TEST_STREAM + "?"))) return source;
+/** Playable only if it is the built-in test stream, or an approved host for content we have rights to. */
+export function guard(source: Source, rightsConfirmed: boolean): Source {
+  const url = source.url;
+  if (source.state !== "up") return { ...source, url: null };
+  if (url?.startsWith(TEST_STREAM)) return source;
   let ok = false;
   try {
     const u = new URL(url ?? "");
-    ok = league.rightsConfirmed && u.protocol === "https:" && ALLOWED.has(u.hostname) && u.pathname.startsWith("/embed/");
+    const allowed: string[] = source.kind === "hls" ? hosts.hls : hosts.embed;
+    ok = rightsConfirmed && u.protocol === "https:" && allowed.includes(u.hostname) && (source.kind === "hls" || u.pathname.startsWith("/embed/"));
   } catch { ok = false; }
-  return ok ? source : { ...source, state: "down", embed: null, reason: "Not approved" };
+  return ok ? source : { ...source, state: "down", url: null, reason: "Not approved" };
 }

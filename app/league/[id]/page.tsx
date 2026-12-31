@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { AdSlot, LeagueNav, Section } from "@/components/ui";
+import { Section } from "@/components/ui";
 import { catalogue } from "@/lib/catalogue";
 import { t } from "@/lib/strings";
 
-export const revalidate = 60;
-export const generateStaticParams = async () => (await catalogue.leagues()).map((l) => ({ id: l.id }));
+export const dynamic = "force-dynamic";
 type Props = { params: Promise<{ id: string }> };
 const find = async (id: string) => (await catalogue.leagues()).find((l) => l.id === id);
 
@@ -20,13 +19,11 @@ export default async function LeaguePage({ params }: Props) {
   const items = (await catalogue.all()).filter((f) => f.league.id === league.id);
   return (
     <>
-      <LeagueNav leagues={await catalogue.leagues()} />
       <h1 className="text-2xl font-black">{league.name}</h1>
-      <p className="mb-4 text-muted">{league.area}</p>
-      <Section title={t.live} items={items.filter((f) => f.status === "live")} />
+      <p className="text-muted">{league.sport} · {league.area}</p>
+      <Section title={t.live} items={items.filter((f) => f.status === "live")} empty={t.noLive} />
       <Section title="Fixtures" items={items.filter((f) => f.status === "scheduled")} empty={t.noFixtures} />
-      <Section title={t.results} items={items.filter((f) => f.status === "finished" || f.status === "abandoned")} />
-      <AdSlot />
+      <Section title={t.results} items={items.filter((f) => f.status === "finished" || f.status === "abandoned").reverse()} empty="No results yet." />
     </>
   );
 }

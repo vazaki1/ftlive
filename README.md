@@ -21,11 +21,14 @@ Pages are rendered on each request; no page cache is set up yet.
 Edit `lib/catalogue/mock.ts`. Teams, fixtures and scores there are made up.
 
 ## Use a real stream
-1. Get the league's written permission.
-2. Set `rightsConfirmed: true` for that league.
-3. Set the stream's `embed` to `https://www.youtube-nocookie.com/embed/VIDEO_ID`.
+1. Get written permission, then set `rightsConfirmed: true` for that league or channel.
+2. Add your video provider's host name to `lib/hosts.json` (`hls` or `embed`).
+3. Set the source: `kind: "hls"` with the `.m3u8` address, or `kind: "embed"` with the embed address.
+4. An HLS provider must allow your site to load its files (CORS).
 
-Other video hosts are blocked. To add one, update `lib/embed.ts` and `next.config.mjs`.
+Give a match two or more sources from different providers to get automatic switching.
+Quality choice and data saver work with multi-quality HLS. Captions appear in the video's
+own menu when the stream includes them. `public/test-hls` is a made-up test stream.
 
 ## Live scores (football, NBA, NFL)
 Get a key at https://dashboard.api-football.com. In Cloudflare open the project, then
@@ -42,7 +45,7 @@ Results are shared between visitors through the `SCORES_KV` store, created on de
 hosts must also be allowed in `next.config.mjs`. Add a privacy notice before turning ads on.
 
 ## Not built yet
-League tables, team pages, a screen for entering scores, Luganda.
+League tables, a screen for entering scores, Luganda.
 
 ## Still to test
 Installing on a real Android phone, iPhone and Windows PC; speed on a slow connection.

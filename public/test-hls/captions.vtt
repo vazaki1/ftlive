@@ -1,0 +1,11 @@
+WEBVTT
+X-TIMESTAMP-MAP=MPEGTS:0,LOCAL:00:00:00.000
+
+00:00:01.000 --> 00:00:08.000
+Test caption: kick off
+
+00:00:09.000 --> 00:00:16.000
+Test caption: a shot goes wide
+
+00:00:17.000 --> 00:00:23.000
+Test caption: corner kick

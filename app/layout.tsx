@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import "./globals.css";
 import { TvRemote } from "@/components/Tv";
+import { TabBar } from "@/components/TabBar";
 import { InstallPrompt, OfflineBanner, RegisterSW } from "@/components/Pwa";
 import { SITE, SITE_URL, t } from "@/lib/strings";
 
@@ -18,16 +19,16 @@ export const viewport: Viewport = { themeColor: "#0a0f0c", viewportFit: "cover",
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body className="min-h-screen pb-[env(safe-area-inset-bottom)]">
+      <body className="min-h-screen pb-[calc(4rem+env(safe-area-inset-bottom))]">
         <OfflineBanner />
         <header className="border-b border-line pt-[env(safe-area-inset-top)]">
           <div className="mx-auto flex max-w-3xl 2xl:max-w-6xl items-center justify-between px-4">
             <Link href="/" className="flex min-h-14 items-center text-2xl font-black italic tracking-tight">
               FT<span className="text-accent">Live</span>
             </Link>
-            <nav className="flex gap-1 text-sm font-semibold">
-              <Link href="/" className="flex min-h-[44px] items-center px-3">Matches</Link>
+            <nav className="flex text-sm font-semibold">
               <Link href="/scores" className="flex min-h-[44px] items-center px-3 text-accent">Scores</Link>
+              <Link href="/search" className="flex min-h-[44px] items-center px-3">Search</Link>
             </nav>
           </div>
         </header>
@@ -36,6 +37,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <InstallPrompt />
         <RegisterSW />
         <TvRemote />
+        <TabBar />
       </body>
     </html>
   );

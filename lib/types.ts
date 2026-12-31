@@ -1,7 +1,10 @@
 export type FixtureStatus = "scheduled" | "live" | "finished" | "abandoned";
 
+export type Sport = "Football" | "Basketball";
+
 export interface League {
   id: string;
+  sport: Sport;
   name: string;
   area: string;
   /** Set to true only once you hold written permission to stream this league. */
@@ -14,9 +17,11 @@ export interface Source {
   id: string;
   label: string;
   quality: "sd" | "hd";
+  /** "hls" plays in our own player; "embed" is another service's player in a frame. */
+  kind: "hls" | "embed";
   state: "up" | "idle" | "down";
   reason?: string;
-  embed: string | null;
+  url: string | null;
 }
 
 export interface Fixture {
@@ -29,5 +34,14 @@ export interface Fixture {
   kickoff: number; // unix seconds, UTC
   status: FixtureStatus;
   score?: [number, number];
+  sources: Source[];
+}
+
+export interface Channel {
+  id: string;
+  name: string;
+  about: string;
+  /** Set to true only once you hold written permission to carry this channel. */
+  rightsConfirmed: boolean;
   sources: Source[];
 }
