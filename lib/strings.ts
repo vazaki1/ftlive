@@ -21,5 +21,6 @@ export const t = {
   ad: "Advertisement",
   updated: "Updated",
   demo: "Demo: the teams, scores and streams here are made up.",
+  demoNote: "Local league matches and streams are demo data for now.",
   status: { scheduled: "Upcoming", live: "Live", finished: "Full time", abandoned: "Abandoned" },
 };

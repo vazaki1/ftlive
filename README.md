@@ -27,6 +27,14 @@ Edit `lib/catalogue/mock.ts`. Teams, fixtures and scores there are made up.
 
 Other video hosts are blocked. To add one, update `lib/embed.ts` and `next.config.mjs`.
 
+## Live scores (football, NBA, NFL)
+Get a key at https://dashboard.api-football.com. In Cloudflare open the project, then
+Settings > Variables and Secrets, and add the secret `API_SPORTS_KEY`. Never commit it.
+
+Scores refresh every 15 minutes to stay within the free plan's 100 requests a day per sport.
+On a paid plan, add the variable `SCORES_REFRESH_SECONDS` (for example 60).
+Results are shared between visitors through the `SCORES_KV` store, created on deploy.
+
 ## Ads
 `AdSlot` in `components/ui.tsx` is an empty reserved box. Your ad network's script and
 hosts must also be allowed in `next.config.mjs`. Add a privacy notice before turning ads on.

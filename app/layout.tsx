@@ -24,11 +24,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <Link href="/" className="flex min-h-14 items-center text-2xl font-black italic tracking-tight">
               FT<span className="text-accent">Live</span>
             </Link>
-            <span className="text-sm text-muted">{t.tagline}</span>
+            <nav className="flex gap-1 text-sm font-semibold">
+              <Link href="/" className="flex min-h-11 items-center px-3">Matches</Link>
+              <Link href="/scores" className="flex min-h-11 items-center px-3 text-accent">Scores</Link>
+            </nav>
           </div>
         </header>
         <main className="mx-auto max-w-3xl px-4 py-4">{children}</main>
-        <footer className="mx-auto max-w-3xl px-4 py-6 text-sm text-muted">{t.demo}</footer>
+        <footer className="mx-auto max-w-3xl px-4 py-6 text-sm text-muted">{t.demoNote}</footer>
         <InstallPrompt />
         <RegisterSW />
       </body>
