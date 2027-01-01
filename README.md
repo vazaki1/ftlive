@@ -36,7 +36,9 @@ Settings > Variables and Secrets, and add the secrets
 `API_FOOTBALL_KEY`, `API_NBA_KEY` and `API_NFL_KEY`. A sport without its key shows
 "not set up yet". Never commit a key.
 
-Scores refresh every 15 minutes to stay within the free plan's 100 requests a day per sport.
+With a key set, the home page, schedule and match pages show real fixtures and scores in place
+of the samples. Today refreshes every 20 minutes and other days every 6 hours, to stay within
+the free plan's 100 requests a day per sport. These matches have no video.
 On a paid plan, add the variable `SCORES_REFRESH_SECONDS` (for example 60).
 Results are shared between visitors through the `SCORES_KV` store, created on deploy.
 

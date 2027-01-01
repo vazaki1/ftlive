@@ -21,7 +21,9 @@ export default async function Schedule({ params }: Props) {
   const today = dateKey(now());
   // Yesterday, today and the five days after.
   const days = [-1, 0, 1, 2, 3, 4, 5].map((n) => dateKey(noon(today) + n * 86400));
-  const items = (await catalogue.all()).filter((f) => dateKey(f.kickoff) === date);
+  // Only the days offered above are loaded, to protect the data allowance.
+  if (!days.includes(date)) notFound();
+  const { fixtures: items, missing } = await catalogue.byDate(date);
   return (
     <>
       <nav aria-label="Choose a day" className="-mx-4 flex gap-2 overflow-x-auto px-4 py-1">
@@ -33,6 +35,7 @@ export default async function Schedule({ params }: Props) {
         ))}
       </nav>
       <h1 className="my-4 text-xl font-black">{day(noon(date))}</h1>
+      {missing.length > 0 && <p role="status" className="mb-3 text-sm text-muted">Not available for this day right now: {missing.join(", ")}.</p>}
       {items.length ? <Cards items={items} /> : <Empty>No matches on this day.</Empty>}
     </>
   );

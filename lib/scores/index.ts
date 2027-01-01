@@ -2,9 +2,10 @@ import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { TIME_ZONE } from "../strings";
 import { parse, SPORTS, type Game, type Sport } from "./parse";
 
-// 15 minutes = at most 96 requests a day per sport, inside the free plan's 100.
+// Today every 20 minutes (72 a day) and other days every 6 hours keeps within 100 a day.
 // On a paid plan, set SCORES_REFRESH_SECONDS lower (60 is the minimum).
-const DEFAULT_REFRESH = 900;
+const DEFAULT_REFRESH = 1200;
+const OTHER_DAY_REFRESH = 21600;
 
 export interface Board { games: Game[]; updated: number | null; problem?: string }
 interface Saved extends Board { date: string; next: number }
@@ -22,27 +23,29 @@ async function kv(): Promise<KV | undefined> {
 
 // Visitors never see the provider's error text. It goes to the server log only.
 const WAIT = "Scores are updating. Check back in a few minutes.";
-const running = new Map<Sport, Promise<Board>>();
+const running = new Map<string, Promise<Board>>();
 
 /** One load at a time per sport, so simultaneous visitors share a single request. */
-export function scores(sport: Sport): Promise<Board> {
-  let job = running.get(sport);
+export function scores(sport: Sport, date?: string): Promise<Board> {
+  const id = `${sport}:${date ?? ""}`;
+  let job = running.get(id);
   if (!job) {
-    job = load(sport).finally(() => running.delete(sport));
-    running.set(sport, job);
+    job = load(sport, date).finally(() => running.delete(id));
+    running.set(id, job);
   }
   return job;
 }
 
-async function load(sport: Sport): Promise<Board> {
+async function load(sport: Sport, wanted?: string): Promise<Board> {
   const key = process.env[KEYS[sport]];
   if (!key) return { games: [], updated: null, problem: `${SPORTS[sport].name} scores are coming soon.` };
 
   const now = Math.floor(Date.now() / 1000);
-  const date = new Intl.DateTimeFormat("en-CA", { timeZone: sport === "nba" ? "UTC" : TIME_ZONE }).format(now * 1000);
-  const refresh = Math.max(60, Number(process.env.SCORES_REFRESH_SECONDS) || DEFAULT_REFRESH);
+  const current = new Intl.DateTimeFormat("en-CA", { timeZone: sport === "nba" ? "UTC" : TIME_ZONE }).format(now * 1000);
+  const date = wanted ?? current;
+  const refresh = date === current ? Math.max(60, Number(process.env.SCORES_REFRESH_SECONDS) || DEFAULT_REFRESH) : OTHER_DAY_REFRESH;
   const store = await kv();
-  const name = `scores:v2:${sport}`;
+  const name = `scores:v3:${sport}:${date}`;
   const saved = ((await store?.get(name, "json").catch(() => null)) as Saved | null) ?? memory.get(name);
   const today = saved?.date === date ? saved : undefined;
   if (today && now < today.next) return today;

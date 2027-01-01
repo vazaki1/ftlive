@@ -43,6 +43,7 @@ export const t = {
   ad: "Advertisement",
   updated: "Updated",
   demo: "Demo: the teams, scores and streams here are made up.",
+  dataNote: "Real fixtures and scores, updated every few minutes. Video is not available for these matches.",
   demoNote: "Sample only: fixtures and scores are made up, and no real matches are streamed.",
-  status: { scheduled: "Upcoming", live: "Live", finished: "Full time", abandoned: "Abandoned" },
+  status: { scheduled: "Upcoming", live: "Live", finished: "Full time", abandoned: "Called off" },
 };

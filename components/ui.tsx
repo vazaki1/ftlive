@@ -11,7 +11,7 @@ export function FixtureCard({ f }: { f: Fixture }) {
         <span className="truncate">{f.league.name}</span>
         {f.status === "live" ? (
           <span className="shrink-0 rounded-full bg-red-700 px-2 py-0.5 font-bold text-white">
-            {t.status.live}{up > 0 && ` · ${up} stream${up > 1 ? "s" : ""}`}
+            {t.status.live}{f.note ? ` ${f.note}` : ""}{up > 0 && ` · ${up} stream${up > 1 ? "s" : ""}`}
           </span>
         ) : (
           <span className="shrink-0">{f.status === "scheduled" ? clock(f.kickoff) : `${t.status[f.status]} · ${day(f.kickoff)}`}</span>

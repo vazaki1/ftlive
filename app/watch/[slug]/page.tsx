@@ -8,6 +8,7 @@ import { Share } from "@/components/Share";
 import { AdSlot, Cards, Empty } from "@/components/ui";
 import { catalogue } from "@/lib/catalogue";
 import { hasReal } from "@/lib/catalogue/real";
+import { apiOn } from "@/lib/mode";
 import { clock, day } from "@/lib/format";
 import { slugify } from "@/lib/slug";
 import { SITE_URL, t } from "@/lib/strings";
@@ -45,12 +46,12 @@ export default async function Watch({ params }: Props) {
   };
   return (
     <>
-      {hasReal && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />}
+      {(hasReal || apiOn()) && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />}
       <RememberWatched href={`/watch/${f.slug}`} title={title} />
       {playable ? <Player key={f.id} sources={f.sources} title={title} /> : <PlayerState f={f} />}
       <h1 className="mt-4 text-2xl font-black">{title}</h1>
       {f.score && f.status !== "scheduled" && <p className="text-3xl font-black tabular-nums text-accent">{f.score[0]} – {f.score[1]}</p>}
-      <p className="mt-1 text-muted"><Link href={`/league/${f.league.id}`} className="underline">{f.league.name}</Link> · {f.venue}</p>
+      <p className="mt-1 text-muted"><Link href={`/league/${f.league.id}`} className="underline">{f.league.name}</Link> {f.venue && ` · ${f.venue}`}</p>
       <p className="text-muted">{t.status[f.status]} · {day(f.kickoff)}, {clock(f.kickoff)} EAT</p>
       <div className="mt-3 flex flex-wrap gap-2">
         {[f.home, f.away].map((team) => <Link key={team.name} href={`/team/${slugify(team.name)}`} className="flex min-h-[44px] items-center rounded-lg border border-line px-4 text-sm font-semibold">{team.name}</Link>)}

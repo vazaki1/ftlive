@@ -6,6 +6,7 @@ export interface Game {
   league: string;
   start: number; // unix seconds
   state: State;
+  venue: string;
   note: string; // e.g. "63'", "Q2", "Postponed"
   home: string;
   away: string;
@@ -32,7 +33,7 @@ function football(rows: Json[]): Game[] {
       const minute = num(r.fixture?.status?.elapsed);
       return {
         id: String(r.fixture?.id), league: `${str(r.league?.name)} · ${str(r.league?.country)}`,
-        start: num(r.fixture?.timestamp) ?? 0, state,
+        start: num(r.fixture?.timestamp) ?? 0, state, venue: str(r.fixture?.venue?.name),
         note: state === "live" ? (code === "HT" ? "Half time" : minute !== null ? `${minute}'` : "") : state === "off" ? str(r.fixture?.status?.long) : "",
         home: str(r.teams?.home?.name, "TBC"), away: str(r.teams?.away?.name, "TBC"),
         homeScore: num(r.goals?.home), awayScore: num(r.goals?.away),
@@ -46,7 +47,7 @@ function nba(rows: Json[]): Game[] {
     const state: State = code === 2 ? "live" : code === 3 ? "final" : code === 1 ? "upcoming" : "off";
     const quarter = num(r?.periods?.current);
     return {
-      id: String(r?.id), league: "NBA", start: Math.floor(Date.parse(str(r?.date?.start)) / 1000) || 0, state,
+      id: String(r?.id), league: "NBA", start: Math.floor(Date.parse(str(r?.date?.start)) / 1000) || 0, state, venue: str(r?.arena?.name),
       note: state === "live" ? [quarter ? `Q${quarter}` : "", str(r?.status?.clock)].join(" ").trim() : state === "off" ? str(r?.status?.long) : "",
       home: str(r?.teams?.home?.name, "TBC"), away: str(r?.teams?.visitors?.name, "TBC"),
       homeScore: num(r?.scores?.home?.points), awayScore: num(r?.scores?.visitors?.points),
@@ -60,7 +61,7 @@ function nfl(rows: Json[]): Game[] {
     const state: State = ["Q1", "Q2", "Q3", "Q4", "OT", "HT"].includes(code) ? "live"
       : ["FT", "AOT"].includes(code) ? "final" : code === "NS" ? "upcoming" : "off";
     return {
-      id: String(r?.game?.id), league: str(r?.league?.name, "NFL"), start: num(r?.game?.date?.timestamp) ?? 0, state,
+      id: String(r?.game?.id), league: str(r?.league?.name, "NFL"), start: num(r?.game?.date?.timestamp) ?? 0, state, venue: str(r?.game?.venue?.name),
       note: state === "live" ? [code, str(r?.game?.status?.timer)].join(" ").trim() : state === "off" ? str(r?.game?.status?.long) : "",
       home: str(r?.teams?.home?.name, "TBC"), away: str(r?.teams?.away?.name, "TBC"),
       homeScore: num(r?.scores?.home?.total), awayScore: num(r?.scores?.away?.total),

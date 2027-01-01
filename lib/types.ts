@@ -31,6 +31,8 @@ export interface Fixture {
   away: Team;
   league: League;
   venue: string;
+  /** Match minute or quarter, when the data gives it. */
+  note?: string;
   kickoff: number; // unix seconds, UTC
   status: FixtureStatus;
   score?: [number, number];
