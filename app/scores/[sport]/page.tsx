@@ -48,7 +48,7 @@ export default async function Scores({ params }: Props) {
         ))}
       </nav>
       <h1 className="text-xl font-black">{SPORTS[sport].name} today</h1>
-      {updated && <p className="text-xs text-muted">{t.updated} {day(updated)}, {clock(updated)} EAT. Reload for new scores.</p>}
+      {updated && <p className="text-xs text-muted">{t.updated} {day(updated)}, {clock(updated)} EAT. This page updates by itself.</p>}
       {problem && <p role="status" className="mt-3 rounded-lg border border-amber-300/50 p-3 text-sm">{problem}</p>}
       {!problem && games.length === 0 && <p className="mt-3 rounded-lg border border-line p-4 text-muted">No games today.</p>}
       {[...groups].map(([league, list]) => (

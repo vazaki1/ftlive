@@ -42,6 +42,9 @@ the free plan's 100 requests a day per sport. These matches have no video.
 On a paid plan, add the variable `SCORES_REFRESH_SECONDS` (for example 60).
 Results are shared between visitors through the `SCORES_KV` store, created on deploy.
 
+Open pages re-read their data every minute while on screen. The provider is only called when the
+saved copy is older than the refresh time above.
+
 ## Ads
 `AdSlot` in `components/ui.tsx` is an empty reserved box. Your ad network's script and
 hosts must also be allowed in `next.config.mjs`. Add a privacy notice before turning ads on.

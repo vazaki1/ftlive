@@ -4,6 +4,7 @@ import "./globals.css";
 import { hasReal } from "@/lib/catalogue/real";
 import { apiOn } from "@/lib/mode";
 import { TvRemote } from "@/components/Tv";
+import { AutoRefresh } from "@/components/AutoRefresh";
 import { TabBar } from "@/components/TabBar";
 import { InstallPrompt, OfflineBanner, RegisterSW } from "@/components/Pwa";
 import { SITE, SITE_URL, t } from "@/lib/strings";
@@ -41,6 +42,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <InstallPrompt />
         <RegisterSW />
         <TvRemote />
+        <AutoRefresh />
         <TabBar />
       </body>
     </html>
