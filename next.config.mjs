@@ -1,20 +1,24 @@
-import hosts from "./lib/hosts.json" with { type: "json" };
-
-const https = (list) => list.map((h) => ` https://${h}`).join("");
-const video = https(hosts.hls);
 const dev = process.env.NODE_ENV !== "production";
-// Only these hosts can be shown in the player. Edit lib/hosts.json.
-// 'unsafe-inline' is needed for Next.js bootstrap scripts on cached (ISR) pages.
-// Adding an ad network later means adding its hosts here.
+
+// Hosts the player may frame or fetch. Keep in step with lib/hosts.json.
+const hosts = [
+  "https://www.youtube-nocookie.com",
+  "https://www.youtube.com",
+  "https://embedse.com",
+  "https://*.embedse.com",
+  "https://*.streamfree.top",
+  "https://*.sportsbite.org",
+];
+
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ""}`,
+  `script-src 'self' 'unsafe-inline' blob:${dev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data:",
-  `connect-src 'self'${video}${dev ? " ws:" : ""}`,
-  `media-src 'self' blob:${video}`,
+  `connect-src 'self'${dev ? " ws:" : ""} ${hosts.join(" ")}`,
+  `media-src 'self' ${hosts.join(" ")}`,
+  `frame-src 'self' ${hosts.join(" ")}`,
   "worker-src 'self' blob:",
-  `frame-src 'self'${https(hosts.embed)}`,
   "object-src 'none'",
   "base-uri 'self'",
 ].join("; ");

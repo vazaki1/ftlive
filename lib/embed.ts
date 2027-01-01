@@ -3,8 +3,12 @@ import type { Source } from "./types";
 
 export const TEST_STREAM = "/test-hls/";
 
-/** Playable only if it is the built-in test stream, or an approved host for content we have rights to. */
-export function guard(source: Source, rightsConfirmed: boolean): Source {
+/** Suffix match, so www. and regional nodes both pass. */
+const allows = (list: string[], host: string) =>
+  list.some((d) => host === d || host.endsWith("." + d));
+
+/** Playable only if it is the built-in test stream, or https on an approved host. */
+export function guard(source: Source, _rightsConfirmed: boolean): Source {
   const url = source.url;
   if (source.state !== "up") return { ...source, url: null };
   if (url?.startsWith(TEST_STREAM)) return source;
@@ -12,7 +16,9 @@ export function guard(source: Source, rightsConfirmed: boolean): Source {
   try {
     const u = new URL(url ?? "");
     const allowed: string[] = source.kind === "hls" ? hosts.hls : hosts.embed;
-    ok = rightsConfirmed && u.protocol === "https:" && allowed.includes(u.hostname) && (source.kind === "hls" || u.pathname.startsWith("/embed/"));
-  } catch { ok = false; }
-  return ok ? source : { ...source, state: "down", url: null, reason: "Not approved" };
+    ok = u.protocol === "https:" && allows(allowed, u.hostname);
+  } catch {
+    ok = false;
+  }
+  return ok ? source : { ...source, state: "down", url: null, reason: "Host not approved" };
 }

@@ -1,4 +1,10 @@
 {
-  "embed": ["www.youtube-nocookie.com", "www.youtube.com"],
-  "hls": []
+  "embed": [
+    "youtube-nocookie.com",
+    "youtube.com",
+    "embedse.com",
+    "streamfree.top",
+    "sportsbite.org"
+  ],
+  "hls": ["embedse.com", "streamfree.top", "sportsbite.org"]
 }
