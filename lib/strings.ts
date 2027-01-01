@@ -3,7 +3,7 @@ export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:30
 export const TIME_ZONE = "Africa/Kampala";
 
 export const t = {
-  tagline: "Local football, live",
+  tagline: "Live sport",
   live: "Live now",
   upcoming: "Coming up today",
   results: "Results",
@@ -43,6 +43,6 @@ export const t = {
   ad: "Advertisement",
   updated: "Updated",
   demo: "Demo: the teams, scores and streams here are made up.",
-  demoNote: "Local league matches and streams are demo data for now.",
+  demoNote: "Sample only: fixtures and scores are made up, and no real matches are streamed.",
   status: { scheduled: "Upcoming", live: "Live", finished: "Full time", abandoned: "Abandoned" },
 };

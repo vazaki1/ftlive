@@ -7,6 +7,7 @@ import { RememberWatched } from "@/components/Recent";
 import { Share } from "@/components/Share";
 import { AdSlot, Cards, Empty } from "@/components/ui";
 import { catalogue } from "@/lib/catalogue";
+import { hasReal } from "@/lib/catalogue/real";
 import { clock, day } from "@/lib/format";
 import { slugify } from "@/lib/slug";
 import { SITE_URL, t } from "@/lib/strings";
@@ -44,7 +45,7 @@ export default async function Watch({ params }: Props) {
   };
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+      {hasReal && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />}
       <RememberWatched href={`/watch/${f.slug}`} title={title} />
       {playable ? <Player key={f.id} sources={f.sources} title={title} /> : <PlayerState f={f} />}
       <h1 className="mt-4 text-2xl font-black">{title}</h1>

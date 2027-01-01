@@ -1,6 +1,6 @@
 export type FixtureStatus = "scheduled" | "live" | "finished" | "abandoned";
 
-export type Sport = "Football" | "Basketball";
+export type Sport = "Football" | "Basketball" | "Rugby" | "American football" | "Volleyball";
 
 export interface League {
   id: string;
